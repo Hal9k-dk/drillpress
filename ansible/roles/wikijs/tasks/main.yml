@@ -5,6 +5,7 @@
     internal: true
 
 - name: Wiki.js database
+  no_log: true
   community.general.docker_container:
     name: wikijs-db
     image: postgres:15-alpine
@@ -17,9 +18,9 @@
       POSTGRES_DB: "{{ wikijs.db.name }}"
       POSTGRES_USER: "{{ wikijs.db.user }}"
       POSTGRES_PASSWORD: "{{ wikijs.db.pass }}"
-    no_log: true
 
 - name: Wiki.js
+  no_log: true
   community.general.docker_container:
     name: wikijs
     image: requarks/wiki:2
@@ -40,4 +41,3 @@
       DB_USER: "{{ wikijs.db.user }}"
       DB_PASS: "{{ wikijs.db.pass }}"
       DB_NAME: "{{ wikijs.db.name }}"
-    no_log: true
