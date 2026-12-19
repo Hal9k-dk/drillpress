@@ -1,0 +1,43 @@
+---
+- name: Create Wiki.js database network
+  community.docker.docker_network:
+    name: wikijs_net
+    internal: true
+
+- name: Wiki.js database
+  community.general.docker_container:
+    name: wikijs-db
+    image: postgres:15-alpine
+    volumes:
+      - "/srv/wikijs/postgres:/var/lib/postgresql/data"
+    restart_policy: always
+    networks:
+      - name: wikijs_net
+    env:
+      POSTGRES_DB: "{{ wikijs.db.name }}"
+      POSTGRES_USER: "{{ wikijs.db.user }}"
+      POSTGRES_PASSWORD: "{{ wikijs.db.pass }}"
+    no_log: true
+
+- name: Wiki.js
+  community.general.docker_container:
+    name: wikijs
+    image: requarks/wiki:2
+    volumes:
+      - "/srv/wikijs/data:/wiki/data"
+    restart_policy: always
+    expose: 3000
+    networks:
+      - name: nginx_net
+      - name: wikijs_net
+    env:
+      VIRTUAL_HOST: "{{ wikijs.hostname }}"
+      VIRTUAL_PORT: "3000"
+      LETSENCRYPT_HOST: "{{ wikijs.hostname }}"
+      DB_TYPE: postgres
+      DB_HOST: wikijs-db
+      DB_PORT: "5432"
+      DB_USER: "{{ wikijs.db.user }}"
+      DB_PASS: "{{ wikijs.db.pass }}"
+      DB_NAME: "{{ wikijs.db.name }}"
+    no_log: true

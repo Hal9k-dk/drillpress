@@ -39,6 +39,16 @@ acme:
   email: "{{ vault.acme.email }}"
 dokuwiki:
   hostname: "wiki.hal9k.dk"
+wikijs:
+  hostname: "wiki-js.hal9k.dk"
+  db:
+    name: "wikijs"
+    user: "wikijs"
+    pass: "{{ vault.wikijs.dbpass }}"
+  auth:
+    team: "{{ vault.wikijs.auth.team }}"
+    key: "{{ vault.wikijs.auth.key }}"
+    secret: "{{ vault.wikijs.auth.secret }}"
 qrredirect:
   hostname: "qr.hal9k.dk"
 ssh:

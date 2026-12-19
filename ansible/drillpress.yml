@@ -63,6 +63,12 @@
   roles:
     - dokuwiki
 
+- name: Setup Wiki.js staging
+  hosts: drillpress.hal9k.dk
+  tags: wikijs
+  roles:
+    - wikijs
+
 - name: Setup monitoring
   hosts: drillpress.hal9k.dk
   tags: monitoring
