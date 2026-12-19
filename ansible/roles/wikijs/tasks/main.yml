@@ -19,6 +19,17 @@
       POSTGRES_USER: "{{ wikijs.db.user }}"
       POSTGRES_PASSWORD: "{{ wikijs.db.pass }}"
 
+- name: Ensure Wiki.js data directories are writable by the container user
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "1000"
+    group: "1000"
+    mode: '0755'
+  loop:
+    - /srv/wikijs/data
+    - /srv/wikijs/data/content
+
 - name: Wiki.js
   no_log: true
   community.general.docker_container:
