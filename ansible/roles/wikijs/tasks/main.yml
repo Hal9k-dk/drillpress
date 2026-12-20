@@ -8,9 +8,9 @@
   no_log: true
   community.general.docker_container:
     name: wikijs3-db
-    image: postgres:15-alpine
+    image: postgres:17-alpine
     volumes:
-      - "/srv/wikijs3/postgres:/var/lib/postgresql/data"
+      - "/srv/wikijs3/postgres17:/var/lib/postgresql/data"
     restart_policy: always
     networks:
       - name: wikijs_net
