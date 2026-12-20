@@ -1,5 +1,5 @@
 ---
-- name: Remove PasswordAuthentication yes if pressent
+- name: Remove PasswordAuthentication yes if present
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
     line: PasswordAuthentication yes
