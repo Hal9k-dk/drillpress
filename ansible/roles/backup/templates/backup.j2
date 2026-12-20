@@ -34,11 +34,11 @@ echo 'Removing ACS db dumps older than 5 days'
 find "$(dirname "$dbdump")" -mtime +5 -delete -print
 
 ## Wiki.js
-dbdump="/srv/wikijs/db-dumps/$(date -u -Is)"
+dbdump="/srv/wikijs3/db-dumps/$(date -u -Is)"
 mkdir -p "$(dirname "$dbdump")"
-echo Dumping wikijs-db to: "$dbdump"
+echo Dumping wikijs3-db to: "$dbdump"
 if ! docker container \
-  exec -e PGPASSWORD={{ wikijs.db.pass | quote }} wikijs-db \
+  exec -e PGPASSWORD={{ wikijs.db.pass | quote }} wikijs3-db \
   pg_dump -U '{{ wikijs.db.user }}' '{{ wikijs.db.name }}' > "$dbdump"; then
   rm -f "$dbdump"
   echo 'Wiki.js database dump failed' >&2
@@ -50,7 +50,7 @@ echo "Compressing $dbdump"
 bzip2 -9 "$dbdump"
 
 ##
-echo 'Removing Wiki.js db dumps older than 5 days'
+echo 'Removing Wiki.js 3 db dumps older than 5 days'
 find "$(dirname "$dbdump")" -mtime +5 -delete -print
 
 export B2_ACCOUNT_ID='{{ backblaze.keyID  }}'
@@ -66,13 +66,15 @@ if ! restic snapshots &>/dev/null; then
 fi
 
 ##
-echo 'Backing up dokuwiki, Wiki.js, wordpress, and ACS'
+echo 'Backing up dokuwiki, Wiki.js 3, wordpress, and ACS'
 restic -v backup \
   --exclude /srv/wordpress/mysql/ \
   --exclude /srv/acs/mysql/ \
   --exclude /srv/wikijs/postgres/ \
+  --exclude /srv/wikijs3/postgres/ \
   /srv/dokuwiki \
   /srv/wikijs/ \
+  /srv/wikijs3/ \
   /srv/wordpress/ \
   /srv/acs/
 

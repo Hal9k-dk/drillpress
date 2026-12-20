@@ -4,13 +4,13 @@
     name: wikijs_net
     internal: true
 
-- name: Wiki.js database
+- name: Wiki.js 3 database
   no_log: true
   community.general.docker_container:
-    name: wikijs-db
+    name: wikijs3-db
     image: postgres:15-alpine
     volumes:
-      - "/srv/wikijs/postgres:/var/lib/postgresql/data"
+      - "/srv/wikijs3/postgres:/var/lib/postgresql/data"
     restart_policy: always
     networks:
       - name: wikijs_net
@@ -19,7 +19,7 @@
       POSTGRES_USER: "{{ wikijs.db.user }}"
       POSTGRES_PASSWORD: "{{ wikijs.db.pass }}"
 
-- name: Ensure Wiki.js data directories are writable by the container user
+- name: Ensure Wiki.js 3 data directories are writable by the container user
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
@@ -27,16 +27,21 @@
     group: "1000"
     mode: '0755'
   loop:
-    - /srv/wikijs/data
-    - /srv/wikijs/data/content
+    - /srv/wikijs3/data
+    - /srv/wikijs3/data/content
 
-- name: Wiki.js
-  no_log: true
+- name: Remove the old Wiki.js container
   community.general.docker_container:
     name: wikijs
-    image: requarks/wiki:2
+    state: absent
+
+- name: Wiki.js 3
+  no_log: true
+  community.general.docker_container:
+    name: wikijs3
+    image: requarks/wiki:3
     volumes:
-      - "/srv/wikijs/data:/wiki/data"
+      - "/srv/wikijs3/data:/wiki/data"
     restart_policy: always
     expose: 3000
     networks:
@@ -47,8 +52,13 @@
       VIRTUAL_PORT: "3000"
       LETSENCRYPT_HOST: "{{ wikijs.hostname }}"
       DB_TYPE: postgres
-      DB_HOST: wikijs-db
+      DB_HOST: wikijs3-db
       DB_PORT: "5432"
       DB_USER: "{{ wikijs.db.user }}"
       DB_PASS: "{{ wikijs.db.pass }}"
       DB_NAME: "{{ wikijs.db.name }}"
+
+- name: Remove the old Wiki.js database container
+  community.general.docker_container:
+    name: wikijs-db
+    state: absent

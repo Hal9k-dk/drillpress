@@ -19,7 +19,7 @@ The drillpress host can be reached via SSH to root@drillpress.hal9k.dk. You are 
    - Fetch DokuWiki contents, including all history, attachments, etc.
 
 2. **Deploy Wiki.js alongside DokuWiki** (DONE)
-   - Add a separate Ansible role for Wiki.js, PostgreSQL, persistent storage, and database backups.
+   - Add a separate Ansible role for Wiki.js 3, PostgreSQL, persistent storage, and database backups.
    - Put Wiki.js behind the existing nginx proxy at `wiki-js.hal9k.dk`.
    - Keep PostgreSQL on a private Docker network and back it up with `pg_dump`; exclude its live data directory from file-level backups.
    - Slack OAuth credentials are mapped from Ansible Vault into host vars. Configure the provider through Wiki.js's admin UI rather than passing unused secrets as container environment variables.
