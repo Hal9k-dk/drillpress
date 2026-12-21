@@ -60,6 +60,26 @@
       DB_PASS: "{{ wikijs.db.pass }}"
       DB_NAME: "{{ wikijs.db.name }}"
 
+- name: Wiki.js QR redirect service
+  no_log: true
+  community.general.docker_container:
+    name: wikijs-qr-redirect
+    image: bullestock/wikijs-qr-redirect:latest
+    pull: true
+    network_mode: host
+    restart_policy: unless-stopped
+    volumes:
+      - qr-redirect-state:/var/lib/qr-redirect
+    env:
+      WIKIJS_BASE_URL: "{{ qrredirect.base_url }}"
+      WIKIJS_SITE_ID: "{{ qrredirect.site_id }}"
+      WIKIJS_TOKEN: "{{ qrredirect.token }}"
+      WIKIJS_LOCALE: "{{ qrredirect.locale }}"
+      QR_PREFIX: "{{ qrredirect.prefix }}"
+      QR_NOT_FOUND_URL: "{{ qrredirect.not_found_url }}"
+      QR_POLL_INTERVAL_SECONDS: "{{ qrredirect.poll_interval_seconds }}"
+      QR_EXCLUDED_PATHS: "{{ qrredirect.excluded_paths }}"
+
 - name: Remove the old Wiki.js database container
   community.general.docker_container:
     name: wikijs-db

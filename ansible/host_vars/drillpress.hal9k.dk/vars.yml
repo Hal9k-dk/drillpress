@@ -51,6 +51,14 @@ wikijs:
     secret: "{{ vault.wikijs.auth.secret }}"
 qrredirect:
   hostname: "qr.hal9k.dk"
+  base_url: "http://127.0.0.1:3000"
+  site_id: "37769e1b-53fe-4ac7-8618-2b62e3cd4f5e"
+  token: "{{ vault.wikijs.qrredirect.token }}"
+  locale: "en"
+  prefix: "https://wiki-js.hal9k.dk"
+  not_found_url: "https://wiki-js.hal9k.dk/infrastruktur/it-services/qr/qr-kode_infoside"
+  poll_interval_seconds: "300"
+  excluded_paths: "qr"
 ssh:
   users:
     - bullestock
