@@ -47,6 +47,8 @@
     networks:
       - name: nginx_net
       - name: wikijs_net
+    ports:
+      - 127.0.0.1:3000:3000/tcp
     env:
       VIRTUAL_HOST: "{{ wikijs.hostname }}"
       VIRTUAL_PORT: "3000"
