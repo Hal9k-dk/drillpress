@@ -39,3 +39,26 @@ The drillpress host can be reached via SSH to root@drillpress.hal9k.dk. You are 
    - Import the final changes and switch the proxy to Wiki.js.
    - Keep DokuWiki available read-only until users confirm content and integrations work.
    - Retire DokuWiki only after acceptance.
+
+## Checklist
+
+1. Configure Slack auth (OICD)
+2. Group "Users": Rules -> Default Rule:
+
+    Read Pages
+    Write Pages
+    Manage Pages
+    View Page Source
+    View Page History
+    View Assets
+    Upload Assets
+    Manage Assets
+    Read Comments
+    Write Comments
+    Submit Feedback
+    Read Glossary
+    Read Live Notes
+    
+3. Admin -> Security -> Max Upload Size = 64 MB
+4. Restart docker container
+5. Run import script
