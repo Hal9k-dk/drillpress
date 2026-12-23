@@ -74,6 +74,7 @@
       WIKIJS_BASE_URL: "{{ qrredirect.base_url }}"
       WIKIJS_SITE_ID: "{{ qrredirect.site_id }}"
       WIKIJS_TOKEN: "{{ qrredirect.token }}"
+      WIKIJS_WRITE_TOKEN: "{{ qrredirect.write_token }}"
       WIKIJS_LOCALE: "{{ qrredirect.locale }}"
       QR_PREFIX: "{{ qrredirect.prefix }}"
       QR_NOT_FOUND_URL: "{{ qrredirect.not_found_url }}"
