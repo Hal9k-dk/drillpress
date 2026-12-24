@@ -6,11 +6,11 @@
 - name: MinIO
   community.general.docker_container:
     name: minio
-    image: minio/minio:RELEASE.2022-01-08T03-11-54Z.hotfix.631cdd868
+    image: quay.io/minio/minio
     command: server /data --console-address ":9001"
     restart_policy: always
     volumes:
-      - "/srv/minio:/data"
+      - "/srv/minio-xl:/data"
     expose:
       - 9000
     networks:
