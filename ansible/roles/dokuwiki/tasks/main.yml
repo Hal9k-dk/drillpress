@@ -56,27 +56,6 @@
       PHP_UPLOADLIMIT: 100M
       PHP_MEMORYLIMIT: 256M
 
-- name: QR Redirect
-  community.general.docker_container:
-    name: qr-redirect
-    image: hal9kdk/qr-redirect:latest
-    volumes:
-      - "/srv/dokuwiki/config/dokuwiki/data/pages:/config/dokuwiki/data/pages:rw"
-    restart_policy: always
-    expose: 80
-    networks:
-      - name: nginx_net
-    env:
-      VIRTUAL_HOST: "{{ qrredirect.hostname }}"
-      LETSENCRYPT_HOST: "{{ qrredirect.hostname }}"
-      NGINX_HOST: "{{ qrredirect.hostname }}"
-      QRR_WATCH_FOLDER: /config/dokuwiki/data/pages
-      QRR_PREFIX: "https://{{ dokuwiki.hostname }}"
-      QRR_NOT_FOUND: /infrastruktur/it-services/qr/qr-kode_infoside
-      QRR_REBUILD_RATE_LIMIT: "10"
-      QRR_REBUILD_FREQ: "600"
-      QRR_LINK_MAP: qr.txt
-
 - name: Upload prune cam archive script to /usr/local/lib
   ansible.builtin.copy:
     src: dokuwiki_prune_logs.sh

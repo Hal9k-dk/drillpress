@@ -38,7 +38,7 @@ acsgw:
 acme:
   email: "{{ vault.acme.email }}"
 dokuwiki:
-  hostname: "wiki.hal9k.dk"
+  hostname: "oldwiki.hal9k.dk"
 wikijs:
   hostname: "wiki-js.hal9k.dk"
   db:
@@ -52,12 +52,12 @@ wikijs:
 qrredirect:
   hostname: "qr.hal9k.dk"
   base_url: "http://127.0.0.1:3000"
-  site_id: "37769e1b-53fe-4ac7-8618-2b62e3cd4f5e"
+  site_id: "4871e743-eb26-4af6-9945-6123387e8688"
   token: "{{ vault.wikijs.qrredirect.token }}"
   write_token: "{{ vault.wikijs.qrredirect.write_token }}"
   locale: "en"
-  prefix: "https://wiki-js.hal9k.dk"
-  not_found_url: "https://wiki-js.hal9k.dk/infrastruktur/it-services/qr/qr-kode_infoside"
+  prefix: "https://wiki.hal9k.dk"
+  not_found_url: "https://wiki.hal9k.dk/infrastruktur/it-services/qr/qr-kode_infoside"
   poll_interval_seconds: "300"
   excluded_paths: "qr"
 ssh:

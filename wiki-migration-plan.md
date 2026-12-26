@@ -42,8 +42,28 @@ The drillpress host can be reached via SSH to root@drillpress.hal9k.dk. You are 
 
 ## Checklist
 
-1. Configure Slack auth (OICD)
-2. Group "Users": Rules -> Default Rule:
+# Recreate DB
+
+docker stop wikijs3
+docker exec -it wikijs3-db psql -U wikijs -d postgres
+
+At the psql prompt, substitute the same database name and user configured for Wiki.js:
+
+DROP DATABASE "wikijs";
+CREATE DATABASE "wikijs" OWNER "wikijs";
+
+Then exit psql and restart Wiki.js:
+
+docker start wikijs3
+
+# Make DokuWiki R/O
+
+cd /srv/dokuwiki/config/dokuwiki/data/pages
+chmod -R -w
+
+# Configure wikijs
+
+1. Group "Users": Rules -> Default Rule:
 
     Read Pages
     Write Pages
@@ -58,7 +78,12 @@ The drillpress host can be reached via SSH to root@drillpress.hal9k.dk. You are 
     Submit Feedback
     Read Glossary
     Read Live Notes
-    
+
+2. Create group "Sommerhack"
 3. Admin -> Security -> Max Upload Size = 64 MB
 4. Restart docker container
-5. Run import script
+5. Create tokens
+6. Run import script
+7. Configure Slack auth (OICD)
+8. Fixups:
+   - https://wiki-js.hal9k.dk/start: login button
