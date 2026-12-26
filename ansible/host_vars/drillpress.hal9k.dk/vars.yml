@@ -40,7 +40,7 @@ acme:
 dokuwiki:
   hostname: "oldwiki.hal9k.dk"
 wikijs:
-  hostname: "wiki-js.hal9k.dk"
+  hostname: "wiki.hal9k.dk"
   db:
     name: "wikijs"
     user: "wikijs"
